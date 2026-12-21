@@ -1,3 +1,5 @@
+const { exec } = require("child_process");
+
 const userInput = process.argv[2];
 
-eval(userInput);
+exec("echo " + userInput);
