@@ -1,0 +1,7 @@
+rules:
+  - id: custom.javascript.eval
+    languages:
+      - javascript
+    message: "Dangerous use of eval() detected"
+    severity: ERROR
+    pattern: eval($INPUT)
