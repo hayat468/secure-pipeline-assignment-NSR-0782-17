@@ -9,7 +9,6 @@ jobs:
   gitleaks:
     name: Secret Scanning
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -24,7 +23,6 @@ jobs:
   semgrep:
     name: SAST - Semgrep
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -37,13 +35,12 @@ jobs:
   trivy:
     name: SCA - Trivy
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Run Trivy Vulnerability Scanner
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -53,7 +50,6 @@ jobs:
   checkov:
     name: IaC - Checkov
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -62,3 +58,43 @@ jobs:
         uses: bridgecrewio/checkov-action@v12
         with:
           directory: terraform
+
+  hard-gate:
+    name: Hard Gate - Critical Vulnerabilities
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Scan Critical Vulnerabilities
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL
+          exit-code: '1'
+
+  soft-gate:
+    name: Soft Gate - Medium and Low Vulnerabilities
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Scan Medium and Low Vulnerabilities
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: MEDIUM,LOW
+          format: json
+          output: trivy-soft-report.json
+          exit-code: '0'
+
+      - name: Upload Soft Gate Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-soft-gate-report
+          path: trivy-soft-report.json
+          if-no-files-found: warn
