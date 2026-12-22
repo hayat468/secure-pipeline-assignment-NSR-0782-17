@@ -32,9 +32,7 @@ jobs:
       - name: Run Semgrep
         uses: returntocorp/semgrep-action@v1
         with:
-          config: >-
-            p/security-audit
-            .semgrep.yml
+          config: p/security-audit
 
   trivy:
     name: SCA - Trivy

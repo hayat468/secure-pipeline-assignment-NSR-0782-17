@@ -1,7 +1,7 @@
 rules:
-  - id: custom.javascript.eval
+  - id: custom.javascript.command-injection
     languages:
       - javascript
-    message: "Dangerous use of eval() detected"
+    message: "Potential command injection: user input is concatenated into a shell command"
     severity: ERROR
-    pattern: eval($INPUT)
+    pattern: exec("echo " + $INPUT)
