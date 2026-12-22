@@ -1,0 +1,21 @@
+security_policy:
+  name: "Secure CI/CD Security Policy"
+
+  hard_gate:
+    severity:
+      - CRITICAL
+    action: fail
+    message: "Critical vulnerabilities must be fixed before merging."
+
+  soft_gate:
+    severity:
+      - MEDIUM
+      - LOW
+    action: warn
+    message: "Review and plan remediation for these vulnerabilities."
+
+  exceptions:
+    - cve: "CVE-2021-23337"
+      action: ignore
+      reason: "Temporary documented exception for demonstration."
+      expires: "2027-01-21"
